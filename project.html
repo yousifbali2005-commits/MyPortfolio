@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<!-- ==========================================================
+                           HEAD
+=========================================================== -->
+
+<head>
+
+    <!-- ===========================
+             Meta Data
+    ============================ -->
+
+    <meta charset="UTF-8">
+
+    <title data-lang="title">
+        تفاصيل المشروع
+    </title>
+
+    <!-- ===========================
+            Main Stylesheet
+    ============================ -->
+
+    <link rel="stylesheet"
+          href="assets/css/style.css">
+
+
+
+
+    <!-- ======================================================
+                    Internal Page Styles
+    ======================================================= -->
+
+    <style>
+
+        /* ===================================================
+                            Gallery
+        ==================================================== */
+
+        .gallery{
+
+            display:grid;
+
+            grid-template-columns:
+                repeat(auto-fit,minmax(300px,1fr));
+
+            gap:25px;
+
+            margin:30px 0;
+
+        }
+
+        .gallery-item{
+
+            background:#161616;
+
+            border:1px solid #333;
+
+            border-radius:12px;
+
+            padding:18px;
+
+            transition:.35s;
+
+        }
+
+        .gallery-item:hover{
+
+            transform:translateY(-6px);
+
+            border-color:#c5a059;
+
+        }
+
+        .gallery-item img{
+
+            width:100%;
+
+            margin-bottom:15px;
+
+            border-radius:8px;
+
+            cursor:pointer;
+
+            transition:.35s;
+
+        }
+
+        .gallery-item img:hover{
+
+            transform:scale(1.02);
+
+        }
+
+        .gallery-item h3{
+
+            color:#c5a059;
+
+            font-size:1.1rem;
+
+            margin-bottom:10px;
+
+        }
+
+        .gallery-item p{
+
+            color:#b0b0b0;
+
+            font-size:.95rem;
+
+            line-height:1.8;
+
+        }
+
+        /* ===================================================
+                            Image Modal
+        ==================================================== */
+
+        #modal{
+
+            display:none;
+
+            position:fixed;
+
+            inset:0;
+
+            z-index:1000;
+
+            justify-content:center;
+
+            align-items:center;
+
+            background:rgba(0,0,0,.92);
+
+            cursor:zoom-out;
+
+        }
+
+        #modal img{
+
+            max-width:90%;
+
+            max-height:90%;
+
+            border-radius:10px;
+
+        }
+
+        /* ===================================================
+                         Details Container
+        ==================================================== */
+
+        .details-container{
+
+            max-width:1100px;
+
+            margin:auto;
+
+            padding:30px;
+
+            color:#e0e0e0;
+
+            line-height:1.9;
+
+        }
+
+    </style>
+
+</head>
+
+
+
+
+
+<!-- ==========================================================
+                           BODY
+=========================================================== -->
+
+<body style="background:#0a0a0a;">
+
+
+    <!-- ======================================================
+                      Project Details
+    ======================================================= -->
+
+    <div class="details-container">
+
+        <a href="index.html"
+           class="btn"
+           data-lang="back">
+
+            ← العودة للرئيسية
+
+        </a>
+
+        <h1 id="proj-title">
+
+            اسم المشروع
+
+        </h1>
+
+        <p id="proj-desc"
+           style="font-size:1.2rem;margin:20px 0;">
+
+        </p>
+
+        <div id="proj-gallery"
+             class="gallery">
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <!-- ======================================================
+                         Image Preview
+    ======================================================= -->
+
+    <div id="modal"
+         onclick="this.style.display='none'">
+
+        <img id="modal-img"
+             src="">
+
+    </div>
+
+
+
+
+    <!-- ======================================================
+                         JavaScript
+    ======================================================= -->
+
+    <script>
+
+        /* ==========================================
+                  URL Parameters
+        ========================================== */
+
+        const params = new URLSearchParams(window.location.search);
+
+        const id = params.get("id");
+
+
+
+        /* ==========================================
+                 Translation Database
+        ========================================== */
+
+                const translations = {
+
+            /* ======================================================
+                              Arabic Translation
+            ======================================================= */
+
+            ar: {
+
+                /* ---------- General ---------- */
+
+                title: "تفاصيل المشروع",
+
+                back: "← العودة للرئيسية",
+
+
+
+                /* ==================================================
+                              Text Encryption
+                ================================================== */
+
+                text: {
+
+                    title: "نظام تشفير النصوص",
+
+                    desc:
+                        "نظام متكامل تم تطويره بلغة C#، يجمع بين تقنيات التشفير الكلاسيكية والحديثة.",
+
+                    gallery: [
+
+                        {
+                            title: "واجهة البداية",
+                            desc: "الشاشة الرئيسية للبرنامج."
+                        },
+
+                        {
+                            title: "العمليات",
+                            desc: "خيارات التشفير المتاحة."
+                        },
+
+                        {
+                            title: "تشفير قيصر",
+                            desc: "تطبيق خوارزمية الإزاحة."
+                        },
+
+                        {
+                            title: "سجل العمليات",
+                            desc: "توثيق حركة النظام."
+                        },
+
+                        {
+                            title: "تشفير مختلط",
+                            desc: "الكلمات المفتاحية."
+                        },
+
+                        {
+                            title: "معلومات المشروع",
+                            desc: "الخوارزميات المستخدمة."
+                        }
+
+                    ]
+
+                },
+
+
+
+                /* ==================================================
+                             Image Encryption
+                ================================================== */
+
+                image: {
+
+                    title: "نظام تشفير الصور",
+
+                    desc:
+                        "نظام متقدم يعتمد على خرائط الفوضى (1D Logistic Map).",
+
+                    gallery: [
+
+                        {
+                            title: "واجهة النظام",
+                            desc: "النسخة النهائية 4.5.0."
+                        },
+
+                        {
+                            title: "التوثيق",
+                            desc: "مكونات النظام."
+                        },
+
+                        {
+                            title: "بيئة العمل",
+                            desc: "التشفير مع Histogram."
+                        },
+
+                        {
+                            title: "التحليل الإحصائي",
+                            desc: "مقاييس الأمن."
+                        },
+
+                        {
+                            title: "توزيع المفاتيح",
+                            desc: "تحليل العشوائية."
+                        },
+
+                        {
+                            title: "حساسية المفتاح",
+                            desc: "تأثير الفراشة."
+                        },
+
+                        {
+                            title: "معامل الارتباط",
+                            desc: "تحليل البكسلات."
+                        },
+
+                        {
+                            title: "مقاومة القص",
+                            desc: "اختبار Cropping."
+                        },
+
+                        {
+                            title: "المفتش البكسلي",
+                            desc: "مقارنة دقيقة."
+                        }
+
+                    ]
+
+                },
+                /* ==================================================
+                          BALBA Computer Store
+                ================================================== */
+
+                computer: {
+
+                    title: "متجر الحواسيب (BALBA)",
+
+                    desc:
+                        "منصة تجارة إلكترونية متكاملة لتصفح أجهزة الحاسوب والملحقات.",
+
+                    gallery: [
+
+                        {
+                            title: "شاشة الترحيب",
+                            desc: "الصفحة الرئيسية."
+                        },
+
+                        {
+                            title: "قسم الحواسيب",
+                            desc: "المواصفات والأسعار."
+                        },
+
+                        {
+                            title: "أجهزة الألعاب",
+                            desc: "لابتوبات احترافية."
+                        },
+
+                        {
+                            title: "لوحات المفاتيح",
+                            desc: "قسم الملحقات."
+                        },
+
+                        {
+                            title: "الفئران",
+                            desc: "ماوسات احترافية."
+                        },
+
+                        {
+                            title: "RAM",
+                            desc: "سعات الذاكرة."
+                        },
+
+                        {
+                            title: "المعالجات",
+                            desc: "فئات Intel Core."
+                        },
+
+                        {
+                            title: "نموذج الشراء",
+                            desc: "بيانات الطلب."
+                        },
+
+                        {
+                            title: "تأكيد الطلب",
+                            desc: "رسالة الشكر."
+                        }
+
+                    ]
+
+                },
+
+
+
+                /* ==================================================
+                         Ammar Market System
+                ================================================== */
+
+                ammar: {
+
+                    title: "نظام إدارة متجر عمار",
+
+                    desc:
+                        "نظام متكامل لأتمتة البيع والمخزون.",
+
+                    gallery: [
+
+                        {
+                            title: "الواجهة الرئيسية",
+                            desc: "مركز التحكم."
+                        },
+
+                        {
+                            title: "المخزون",
+                            desc: "إدارة المنتجات."
+                        },
+
+                        {
+                            title: "الحسابات",
+                            desc: "حركة المال."
+                        },
+
+                        {
+                            title: "إدارة الحسابات",
+                            desc: "الأرصدة."
+                        },
+
+                        {
+                            title: "الأرشفة",
+                            desc: "العمليات الصفرية."
+                        },
+
+                        {
+                            title: "حساب الساعات",
+                            desc: "ساعات العمل."
+                        },
+
+                        {
+                            title: "جدول العمال",
+                            desc: "الحضور."
+                        },
+
+                        {
+                            title: "إضافة موظف",
+                            desc: "نموذج بيانات."
+                        },
+
+                        {
+                            title: "البيع المباشر",
+                            desc: "البيع السريع."
+                        },
+
+                        {
+                            title: "العمليات",
+                            desc: "التحديثات."
+                        },
+
+                        {
+                            title: "تفاصيل العناصر",
+                            desc: "الأكواد."
+                        }
+
+                    ]
+
+                },
+
+
+
+                /* ==================================================
+                           Price Checker
+                ================================================== */
+
+                price: {
+
+                    title: "نظام فحص الأسعار",
+
+                    desc:
+                        "نظام بحث فوري عن الأسعار.",
+
+                    gallery: [
+
+                        {
+                            title: "واجهة الإدخال",
+                            desc: "مسح الباركود."
+                        },
+
+                        {
+                            title: "النتيجة",
+                            desc: "عرض سعر المنتج."
+                        }
+
+                    ]
+
+                }
+
+            },
+
+
+
+            /* ======================================================
+                        English Translation
+            ======================================================= */
+
+            en: {
+
+                /* ---------- General ---------- */
+
+                title: "Project Details",
+
+                back: "← Back to Home",
+                /* ==================================================
+                         Text Encryption
+                ================================================== */
+
+                text: {
+
+                    title: "Text Encryption System",
+
+                    desc:
+                        "Advanced system developed in C#, combining classical and modern encryption.",
+
+                    gallery: [
+
+                        {
+                            title: "Start Interface",
+                            desc: "Main program screen."
+                        },
+
+                        {
+                            title: "Operations",
+                            desc: "Encryption options."
+                        },
+
+                        {
+                            title: "Caesar Cipher",
+                            desc: "Shift algorithm application."
+                        },
+
+                        {
+                            title: "Operation Log",
+                            desc: "System activity log."
+                        },
+
+                        {
+                            title: "Mixed Cipher",
+                            desc: "Keyword encryption."
+                        },
+
+                        {
+                            title: "Project Info",
+                            desc: "Algorithms used."
+                        }
+
+                    ]
+
+                },
+
+
+
+                /* ==================================================
+                        Image Encryption System
+                ================================================== */
+
+                image: {
+
+                    title: "Image Encryption System",
+
+                    desc:
+                        "System based on 1D Logistic Map.",
+
+                    gallery: [
+
+                        {
+                            title: "System UI",
+                            desc: "Version 4.5.0."
+                        },
+
+                        {
+                            title: "Documentation",
+                            desc: "System components."
+                        },
+
+                        {
+                            title: "Work Environment",
+                            desc: "Histogram encryption."
+                        },
+
+                        {
+                            title: "Statistical Analysis",
+                            desc: "Security metrics."
+                        },
+
+                        {
+                            title: "Key Distribution",
+                            desc: "Randomness analysis."
+                        },
+
+                        {
+                            title: "Key Sensitivity",
+                            desc: "Butterfly effect."
+                        },
+
+                        {
+                            title: "Correlation",
+                            desc: "Pixel analysis."
+                        },
+
+                        {
+                            title: "Cropping Resistance",
+                            desc: "Cropping test."
+                        },
+
+                        {
+                            title: "Pixel Inspector",
+                            desc: "Precise comparison."
+                        }
+
+                    ]
+
+                },
+
+
+
+                /* ==================================================
+                        BALBA Computer Store
+                ================================================== */
+
+                computer: {
+
+                    title: "BALBA Computer Store",
+
+                    desc:
+                        "Integrated e-commerce platform.",
+
+                    gallery: [
+
+                        {
+                            title: "Welcome Screen",
+                            desc: "Home page."
+                        },
+
+                        {
+                            title: "Computers Section",
+                            desc: "Specs and prices."
+                        },
+
+                        {
+                            title: "Gaming Devices",
+                            desc: "Professional laptops."
+                        },
+
+                        {
+                            title: "Keyboards",
+                            desc: "Accessories."
+                        },
+
+                        {
+                            title: "Mice",
+                            desc: "Professional mice."
+                        },
+
+                        {
+                            title: "RAM",
+                            desc: "Memory capacity."
+                        },
+
+                        {
+                            title: "Processors",
+                            desc: "Intel Core series."
+                        },
+
+                        {
+                            title: "Purchase Form",
+                            desc: "Order details."
+                        },
+
+                        {
+                            title: "Order Confirmation",
+                            desc: "Thank you message."
+                        }
+
+                    ]
+
+                },
+                /* ==================================================
+                        Ammar Market System
+                ================================================== */
+
+                ammar: {
+
+                    title: "Ammar Market System",
+
+                    desc:
+                        "Full automation for sales and stock.",
+
+                    gallery: [
+
+                        {
+                            title: "Main UI",
+                            desc: "Control center."
+                        },
+
+                        {
+                            title: "Inventory",
+                            desc: "Product management."
+                        },
+
+                        {
+                            title: "Accounts",
+                            desc: "Financial flow."
+                        },
+
+                        {
+                            title: "Account Management",
+                            desc: "Balances."
+                        },
+
+                        {
+                            title: "Archiving",
+                            desc: "Zero operations."
+                        },
+
+                        {
+                            title: "Hours Calculation",
+                            desc: "Work hours."
+                        },
+
+                        {
+                            title: "Worker Schedule",
+                            desc: "Attendance."
+                        },
+
+                        {
+                            title: "Add Employee",
+                            desc: "Data form."
+                        },
+
+                        {
+                            title: "Direct Sale",
+                            desc: "Quick sale."
+                        },
+
+                        {
+                            title: "Operations",
+                            desc: "Updates."
+                        },
+
+                        {
+                            title: "Item Details",
+                            desc: "Codes."
+                        }
+
+                    ]
+
+                },
+
+
+
+                /* ==================================================
+                           Price Checker
+                ================================================== */
+
+                price: {
+
+                    title: "Price Checker System",
+
+                    desc:
+                        "Instant price search system.",
+
+                    gallery: [
+
+                        {
+                            title: "Input Interface",
+                            desc: "Barcode scan."
+                        },
+
+                        {
+                            title: "Result",
+                            desc: "Product price view."
+                        }
+
+                    ]
+
+                }
+
+            }
+
+        };
+
+
+
+        /* ==========================================================
+                           Projects Database
+        ========================================================== */
+
+        const projects = {
+        /* ==========================================================
+                           Text Encryption System
+        ========================================================== */
+
+        text: {
+
+            title: "نظام تشفير النصوص",
+
+            desc:
+                "نظام متكامل تم تطويره بلغة C#، يجمع بين تقنيات التشفير الكلاسيكية (Caesar, Vigenère, إلخ) والحديثة (Mixed, DES). يوفر أدوات تحليلية قوية مثل تحليل المفاتيح وسجل العمليات.",
+
+            gallery: [
+
+                {
+                    src: "assets/images/t1.png",
+                    title: "واجهة البداية",
+                    desc: "الشاشة الرئيسية للبرنامج."
+                },
+
+                {
+                    src: "assets/images/t2.png",
+                    title: "العمليات",
+                    desc: "خيارات التشفير المتاحة."
+                },
+
+                {
+                    src: "assets/images/t3.png",
+                    title: "تشفير قيصر",
+                    desc: "تطبيق خوارزمية الإزاحة."
+                },
+
+                {
+                    src: "assets/images/t4.png",
+                    title: "سجل العمليات",
+                    desc: "توثيق حركة النظام."
+                },
+
+                {
+                    src: "assets/images/t5.png",
+                    title: "تشفير مختلط",
+                    desc: "الكلمات المفتاحية."
+                },
+
+                {
+                    src: "assets/images/t6.png",
+                    title: "معلومات المشروع",
+                    desc: "الخوارزميات المستخدمة."
+                }
+
+            ]
+
+        },
+
+
+
+        /* ==========================================================
+                          Image Encryption System
+        ========================================================== */
+
+        image: {
+
+            title: "نظام تشفير الصور",
+
+            desc:
+                "نظام متقدم يعتمد على خرائط الفوضى (1D Logistic Map) مع تقنيات تبديل وانتشار ومراقبة جنائية.",
+
+            gallery: [
+
+                {
+                    src: "assets/images/i1.png",
+                    title: "واجهة النظام",
+                    desc: "النسخة النهائية 4.5.0."
+                },
+
+                {
+                    src: "assets/images/i2.png",
+                    title: "التوثيق",
+                    desc: "مكونات النظام."
+                },
+
+                {
+                    src: "assets/images/i3.png",
+                    title: "بيئة العمل",
+                    desc: "التشفير مع Histogram."
+                },
+
+                {
+                    src: "assets/images/i4.png",
+                    title: "التحليل الإحصائي",
+                    desc: "مقاييس الأمن."
+                },
+
+                {
+                    src: "assets/images/i5.png",
+                    title: "توزيع المفاتيح",
+                    desc: "تحليل العشوائية."
+                },
+
+                {
+                    src: "assets/images/i6.png",
+                    title: "حساسية المفتاح",
+                    desc: "تأثير الفراشة."
+                },
+
+                {
+                    src: "assets/images/i7.png",
+                    title: "معامل الارتباط",
+                    desc: "تحليل البكسلات."
+                },
+
+                {
+                    src: "assets/images/i8.png",
+                    title: "مقاومة القص",
+                    desc: "اختبار Cropping."
+                },
+
+                {
+                    src: "assets/images/i9.png",
+                    title: "المفتش البكسلي",
+                    desc: "مقارنة دقيقة."
+                }
+
+            ]
+
+        },
+        /* ==========================================================
+                        BALBA Computer Store
+        ========================================================== */
+
+        computer: {
+
+            title: "متجر الحواسيب (BALBA)",
+
+            desc:
+                "منصة تجارة إلكترونية متكاملة لتصفح أجهزة الحاسوب والملحقات والمعالجات.",
+
+            gallery: [
+
+                {
+                    src: "assets/images/s1.png",
+                    title: "شاشة الترحيب",
+                    desc: "الصفحة الرئيسية."
+                },
+
+                {
+                    src: "assets/images/s2.png",
+                    title: "قسم الحواسيب",
+                    desc: "المواصفات والأسعار."
+                },
+
+                {
+                    src: "assets/images/s3.png",
+                    title: "أجهزة الألعاب",
+                    desc: "لابتوبات احترافية."
+                },
+
+                {
+                    src: "assets/images/s4.png",
+                    title: "لوحات المفاتيح",
+                    desc: "قسم الملحقات."
+                },
+
+                {
+                    src: "assets/images/s5.png",
+                    title: "الفئران",
+                    desc: "ماوسات احترافية."
+                },
+
+                {
+                    src: "assets/images/s6.png",
+                    title: "RAM",
+                    desc: "سعات الذاكرة."
+                },
+
+                {
+                    src: "assets/images/s7.png",
+                    title: "المعالجات",
+                    desc: "فئات Intel Core."
+                },
+
+                {
+                    src: "assets/images/s8.png",
+                    title: "نموذج الشراء",
+                    desc: "بيانات الطلب."
+                },
+
+                {
+                    src: "assets/images/s9.png",
+                    title: "تأكيد الطلب",
+                    desc: "رسالة الشكر."
+                }
+
+            ]
+
+        },
+
+
+
+        /* ==========================================================
+                        Ammar Market System
+        ========================================================== */
+
+        ammar: {
+
+            title: "نظام إدارة متجر عمار",
+
+            desc:
+                "نظام متكامل لأتمتة البيع، المخزون، إدارة الموظفين والحسابات المالية.",
+
+            gallery: [
+
+                {
+                    src: "assets/images/a1.png",
+                    title: "الواجهة الرئيسية",
+                    desc: "مركز التحكم."
+                },
+
+                {
+                    src: "assets/images/a2.png",
+                    title: "المخزون",
+                    desc: "إدارة المنتجات."
+                },
+
+                {
+                    src: "assets/images/a3.png",
+                    title: "الحسابات",
+                    desc: "حركة المال."
+                },
+
+                {
+                    src: "assets/images/a4.png",
+                    title: "إدارة الحسابات",
+                    desc: "الأرصدة."
+                },
+
+                {
+                    src: "assets/images/a5.png",
+                    title: "الأرشفة",
+                    desc: "العمليات الصفرية."
+                },
+
+                {
+                    src: "assets/images/a6.png",
+                    title: "حساب الساعات",
+                    desc: "ساعات العمل."
+                },
+
+                {
+                    src: "assets/images/a7.png",
+                    title: "جدول العمال",
+                    desc: "الحضور."
+                },
+
+                {
+                    src: "assets/images/a8.png",
+                    title: "إضافة موظف",
+                    desc: "نموذج بيانات."
+                },
+
+                {
+                    src: "assets/images/a9.png",
+                    title: "البيع المباشر",
+                    desc: "البيع السريع."
+                },
+
+                {
+                    src: "assets/images/a10.png",
+                    title: "العمليات",
+                    desc: "التحديثات."
+                },
+
+                {
+                    src: "assets/images/a11.png",
+                    title: "تفاصيل العناصر",
+                    desc: "الأكواد."
+                }
+
+            ]
+
+        },
+
+
+
+        /* ==========================================================
+                           Price Checker
+        ========================================================== */
+
+        price: {
+
+            title: "نظام فحص الأسعار",
+
+            desc:
+                "نظام بحث فوري عن أسعار المنتجات لحظياً عبر الباركود.",
+
+            gallery: [
+
+                {
+                    src: "assets/images/p1.png",
+                    title: "واجهة الإدخال",
+                    desc: "مسح الباركود."
+                },
+
+                {
+                    src: "assets/images/p2.png",
+                    title: "النتيجة",
+                    desc: "عرض سعر المنتج."
+                }
+
+            ]
+
+        }
+
+    };
+        /* ==========================================================
+                        Language Controller
+        ========================================================== */
+
+        function setLanguage(lang) {
+
+            /* ----------------------------------------------
+                        Save Selected Language
+            ---------------------------------------------- */
+
+            localStorage.setItem("siteLang", lang);
+
+
+
+            /* ----------------------------------------------
+                        Update HTML Attributes
+            ---------------------------------------------- */
+
+            document.documentElement.lang = lang;
+
+            document.documentElement.dir =
+                (lang === "ar") ? "rtl" : "ltr";
+
+
+
+            /* ----------------------------------------------
+                        Translate Static Elements
+            ---------------------------------------------- */
+
+            document
+                .querySelectorAll("[data-lang]")
+                .forEach(element => {
+
+                    const key = element.getAttribute("data-lang");
+
+                    if (
+                        translations[lang] &&
+                        translations[lang][key]
+                    ) {
+
+                        element.innerText =
+                            translations[lang][key];
+
+                    }
+
+                });
+
+
+
+            /* ----------------------------------------------
+                        Translate Current Project
+            ---------------------------------------------- */
+
+            if (
+                id &&
+                translations[lang] &&
+                translations[lang][id]
+            ) {
+
+                document.getElementById("proj-title").innerText =
+                    translations[lang][id].title;
+
+                document.getElementById("proj-desc").innerText =
+                    translations[lang][id].desc;
+
+
+
+                const galleryItems =
+                    document.querySelectorAll(".gallery-item");
+
+                if (translations[lang][id].gallery) {
+
+                    translations[lang][id].gallery.forEach(
+                        (item, index) => {
+
+                            if (galleryItems[index]) {
+
+                                galleryItems[index]
+                                    .querySelector("h3")
+                                    .innerText = item.title;
+
+                                galleryItems[index]
+                                    .querySelector("p")
+                                    .innerText = item.desc;
+
+                            }
+
+                        });
+
+                }
+
+            }
+
+        }
+
+
+
+        /* ==========================================================
+                        Build Project Gallery
+        ========================================================== */
+
+        if (projects[id]) {
+
+            document.getElementById("proj-title").innerText =
+                projects[id].title;
+
+            document.getElementById("proj-desc").innerText =
+                projects[id].desc;
+
+            const gallery =
+                document.getElementById("proj-gallery");
+
+            projects[id].gallery.forEach(item => {
+
+                const div = document.createElement("div");
+
+                div.className = "gallery-item";
+
+                div.innerHTML = `
+                    <img
+                        src="${item.src}"
+                        alt="${item.title}"
+                        onclick="openModal('${item.src}')">
+
+                    <h3>${item.title}</h3>
+
+                    <p>${item.desc}</p>
+                `;
+
+                gallery.appendChild(div);
+
+            });
+
+        }
+
+
+
+        /* ==========================================================
+                           Image Preview
+        ========================================================== */
+
+        function openModal(src) {
+
+            document.getElementById("modal-img").src = src;
+
+            document.getElementById("modal").style.display = "flex";
+
+        }
+
+
+
+        /* ==========================================================
+                            Initialization
+        ========================================================== */
+
+        const savedLang =
+            localStorage.getItem("siteLang") || "ar";
+
+        setLanguage(savedLang);
+
+    </script>
+
+</body>
+
+</html>
